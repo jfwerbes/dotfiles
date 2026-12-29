@@ -3,6 +3,8 @@ Description=Set day/night wallpaper via hyprctl
 # Wait for the graphical session
 After=graphical-session.target
 PartOf=graphical-session.target
+# Skip the timer's boot catch-up run when Hyprland isn't up yet (autostart covers login)
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
 
 [Service]
 Type=oneshot
